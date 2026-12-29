@@ -32,6 +32,21 @@ main h1 {
   padding: 10px;
 }
 
+main.not-found {
+  h1 {
+    color: #526f1b;
+  }
+
+  p {
+    margin: 15px;
+  }
+
+  a {
+    color: #286aa5;
+    text-decoration: underline;
+  }
+}
+
 aside {
   background: lightyellow;
   margin: 10px;

@@ -1,0 +1,21 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr-FR"
+    xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{base :: head ('Page introuvable')}">
+  <title>Page introuvable - Registre</title>
+</head>
+<body>
+
+<h1 th:replace="~{base :: header}">Registre</h1>
+
+<th:block th:if="${#authentication != null}">
+  <div th:replace="~{base :: nav (error)}"/>
+</th:block>
+
+<main class="not-found">
+  <h1>Page introuvable</h1>
+  <p>La page demandée n’existe pas.</p>
+  <p><a th:href="@{/}">Retourner à l’accueil</a></p>
+</main>
+
+</body>
+</html>
