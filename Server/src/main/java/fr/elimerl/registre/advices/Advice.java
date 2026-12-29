@@ -8,12 +8,20 @@ import org.springframework.validation.BindException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.NoHandlerFoundException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @ControllerAdvice
 public class Advice {
 
   private static final Logger logger =
       LoggerFactory.getLogger (Advice.class);
+
+  @ExceptionHandler({NoHandlerFoundException.class, NoResourceFoundException.class})
+  public ModelAndView handleNotFound (HttpServletResponse response) {
+    response.setStatus (HttpServletResponse.SC_NOT_FOUND);
+    return new ModelAndView ("error/not-found");
+  }
 
   @ExceptionHandler
   public ModelAndView handleError (Exception e, HttpServletResponse response) {
