@@ -14,6 +14,7 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 
 import fr.elimerl.registre.entities.Record;
+import fr.elimerl.registre.search.SearchOrder;
 import fr.elimerl.registre.search.grammar.SearchQuery;
 import fr.elimerl.registre.services.AutoCompleter;
 import fr.elimerl.registre.services.QueryParser;
@@ -60,7 +61,9 @@ public class Search {
   @Transactional(readOnly = true)
   public ModelAndView search(
       @RequestParam(required = false) final String type,
-      @RequestParam final String q
+      @RequestParam final String q,
+      @RequestParam(defaultValue = "") final String sort,
+      @RequestParam(defaultValue = "false") final boolean descending
   ) {
     final SearchQuery searchQuery;
     if (type == null || type.isBlank()) {
@@ -78,17 +81,14 @@ public class Search {
         predicate,
         builder.equal (record.get ("alive"), true)
     ));
-    query.orderBy (
-        builder.asc (record.get ("series")),
-        builder.asc (record.get ("number")),
-        builder.asc (record.get ("title")),
-        builder.asc (record.get ("id"))
-    );
+    query.orderBy(new SearchOrder(sort, descending).createOrders(builder, record));
     final TypedQuery<Record> jpaQuery = em.createQuery (query);
     final Map<String, Object> model = new HashMap<> ();
     model.put ("records", jpaQuery.getResultList ());
     model.put("query", q);
     model.put("type", type);
+    model.put("sort", sort);
+    model.put("descending", descending);
     return new ModelAndView ("search", model);
   }
 

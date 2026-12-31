@@ -16,6 +16,21 @@ table.search-results {
     th {
       padding: 10px;
       border: 1px solid white;
+      white-space: nowrap;
+
+      a {
+        color: #303030;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      &[aria-sort="ascending"] a::after {
+        content: " ↑";
+      }
+      &[aria-sort="descending"] a::after {
+        content: " ↓";
+      }
     }
   }
 

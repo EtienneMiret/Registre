@@ -16,10 +16,12 @@
   <thead>
     <tr>
       <th/>
-      <th>Référence</th>
-      <th>Série</th>
-      <th>N°</th>
-      <th/>
+      <th th:each="column : ${ {'title':'Référence', 'series':'Série', 'number':'N°', 'type':'Type'} }"
+          th:with="active=${column.key == sort}"
+          th:aria-sort="${active} ? (${descending} ? 'descending' : 'ascending')">
+        <a th:href="@{/Rechercher(q=${query},type=${type},sort=${column.key},descending=${active and !descending})}"
+           th:text="${column.value}">Référence</a>
+      </th>
     </tr>
   </thead>
   <tbody th:remove="all-but-first">
